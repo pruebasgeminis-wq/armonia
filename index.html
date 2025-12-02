@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armonía</title>
+    <style>
+        /* === ESTILOS BÁSICOS === */
+        body {
+            background-color: #3db060f3;
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #880c8fe9;
+        }
+
+        /* Contenedor de productos */
+        .productos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Tarjeta de producto */
+        .tarjeta {
+            background-color: white;
+            border: 2px solid #f8c8dc;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            padding: 10px;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .precio {
+            color: #bf0dc9e9;
+            font-weight: bold;
+        }
+
+        /* === ESTILOS DEL NUEVO CHATBOT (RASA) === */
+        
+        /* Botón Flotante */
+        .chat-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            background-color: #880c8fe9; /* Tu color morado */
+            color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); cursor: pointer;
+            transition: all 0.3s; z-index: 1000; font-size: 30px;
+            border: 2px solid #fff;
+        }
+        .chat-btn:hover { transform: scale(1.1); background-color: #bf0dc9e9; }
+
+        /* Ventana de Chat */
+        .chat-window {
+            position: fixed; bottom: 90px; right: 20px;
+            width: 350px; height: 500px;
+            background: white; border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: none; flex-direction: column;
+            overflow: hidden; z-index: 999;
+            border: 1px solid #880c8fe9;
+        }
+
+        /* Cabecera del Chat */
+        .header { 
+            background: #880c8fe9; /* Tu color morado */
+            color: white; padding: 15px; 
+            font-weight: bold; display: flex; 
+            justify-content: space-between; align-items: center;
+        }
+        .close-btn { cursor: pointer; font-size: 20px; }
+
+        /* Área de mensajes */
+        .messages { flex: 1; padding: 15px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
+        .bot { background: #f8c8dc; color: #333; align-self: flex-start; border-bottom-left-radius: 2px; } /* Fondo rosa claro */
+        .user { background: #880c8fe9; color: white; align-self: flex-end; border-bottom-right-radius: 2px; } /* Fondo morado */
+
+        /* Input */
+        .input-area { padding: 10px; border-top: 1px solid #eee; display: flex; gap: 10px; background: white; }
+        .input-area input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 20px; outline: none; }
+        .input-area button { background: #880c8fe9; color: white; border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; }
+        .input-area button:hover { background: #bf0dc9e9; }
+
+        /* Estilos del Personalizador (Mantengo los tuyos) */
+        .personalizador-container { display: flex; justify-content: center; margin-top: 20px; margin-bottom: 50px;}
+        .controles-panel { background: white; padding: 20px; border-radius: 10px; width: 90%; max-width: 500px; }
+        .selector-colores { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+        .color-swatch { width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer; }
+        .grid-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .btn-opcion { padding: 8px; background: #eee; border: none; cursor: pointer; border-radius: 5px; }
+        .btn-opcion:hover { background: #ddd; }
+    </style>
+</head>
+
+<body>
+
+    <h1>💫 Armonía diseña a tu estilo 🎨</h1>
+
+    <div class="productos">
+        <div class="tarjeta">
+            <img src="geometrica.jpg" alt="Labial">
+            <h3>nazar</h3>
+            <p>Protección. Amuleto universal contra el mal de ojo.</p>
+            <p class="precio">$25.000</p>
+        </div>
+        <div class="tarjeta">
+            <img src="girasol.jpg" alt="Crema">
+            <h3>girasol</h3>
+            <p>Poder, Bendiciones. Símbolo de buena fortuna.</p>
+            <p class="precio">$35.000</p>
+        </div>
+        <div class="tarjeta">
+            <img src="zigzag.jpg" alt="Perfume">
+            <h3>zigzag</h3>
+            <p>Conexión, Identidad. Inspirados en tejidos indígenas.</p>
+            <p class="precio">$55.000</p>
+        </div>
+        <div class="tarjeta">
+            <img src="colibri.jpg" alt="otro">
+            <h3>colibri</h3>
+            <p>Fuerza en la fragilidad y alegría de vivir.</p>
+            <p class="precio">$55.000</p>
+        </div>
+        <div class="tarjeta">
+            <img src="rosas.jpg" alt="otro">
+            <h3>rosas</h3>
+            <p>Pureza, inocencia y lealtad.</p>
+            <p class="precio">$55.000</p>
+        </div>
+        <div class="tarjeta">
+            <img src="florLoto.jpg" alt="otro">
+            <h3>flor de loto</h3>
+            <p>Pureza espiritual y renacimiento.</p>
+            <p class="precio">$55.000</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <h1>Realiza aqui tu pedido</h1>
+        <form action="/submit_form" method="post" style="background: white; padding: 20px; border-radius: 10px;">
+            <label for="nombre">Nombre Completo:</label><br>
+            <input type="text" id="nombre" name="nombre" required style="width: 80%; padding: 5px;"><br><br>
+            
+            <label for="email">Correo Electrónico:</label><br>
+            <input type="email" id="email" name="email" required style="width: 80%; padding: 5px;"><br><br>
+            
+            <label for="telefono">Teléfono:</label><br>
+            <input type="tel" id="telefono" name="telefono" style="width: 80%; padding: 5px;"><br><br>
+            
+            <textarea id="comentarios" name="comentarios" rows="5" placeholder="Detalles de tu pedido..." style="width: 80%; padding: 5px;"></textarea>
+            <br><br>
+            <input type="submit" value="Enviar" style="background: #880c8fe9; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">
+        </form>
+    </div>
+
+    <main class="personalizador-container">
+        <aside class="controles-panel">
+            <h1>Diseña tu Pulsera</h1>
+            <section class="grupo-control">
+                <h3>Colores disponibles</h3>
+                <div class="selector-colores">
+                    <button class="color-swatch" style="background-color: #D0021B;"></button>
+                    <button class="color-swatch" style="background-color: #4A90E2;"></button>
+                    <button class="color-swatch" style="background-color: #50E3C2;"></button>
+                    <button class="color-swatch" style="background-color: #F5A623;"></button>
+                    <button class="color-swatch" style="background-color: #9B51E0;"></button>
+                </div>
+            </section>
+            <div class="acciones-principales" style="margin-top: 20px; text-align: center;">
+                <button type="button" class="btn-vista-previa" style="padding: 10px;">Vista Previa</button>
+                <button type="button" class="btn-comprar" style="padding: 10px; background: #880c8fe9; color: white; border: none; border-radius: 5px;">Comprar</button>
+            </div>
+        </aside>
+    </main>
+
+
+    <div class="chat-btn" onclick="toggleChat()">💬</div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="header">
+            Asistente Armonía 🧛‍♂️
+            <span class="close-btn" onclick="toggleChat()">×</span>
+        </div>
+        <div class="messages" id="messagesList">
+            <div class="msg bot">¡Hola! Soy el asistente de Armonía. 🌸 ¿En qué puedo ayudarte hoy?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Escribe un mensaje..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // 👇👇👇 ¡OJO! PEGA AQUÍ TU URL DE NGROK (SIN LA BARRA AL FINAL) 👇👇👇
+        const NGROK_URL = "https://ilene-subplacental-merlene.ngrok-free.dev"; 
+        
+        // Generamos un ID único para la sesión
+        const senderId = "user_" + Math.floor(Math.random() * 100000);
+
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // 1. Mostrar mensaje del usuario
+            addMessage(text, 'user');
+            input.value = '';
+
+            // 2. Enviar a Rasa (Usando REST)
+            try {
+                const response = await fetch(`${NGROK_URL}/webhooks/rest/webhook`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sender: senderId,
+                        message: text
+                    })
+                });
+
+                if (!response.ok) throw new Error("Error de conexión");
+
+                const data = await response.json();
+
+                // 3. Mostrar respuesta del Bot
+                if (data.length === 0) {
+                    // Si el bot no responde nada (a veces pasa si no entiende)
+                    addMessage("No estoy seguro de cómo responder a eso, pero puedo ayudarte con nuestras pulseras. 🌸", 'bot');
+                } else {
+                    data.forEach(msg => {
+                        if (msg.text) addMessage(msg.text, 'bot');
+                        if (msg.image) {
+                            // Si el bot manda una imagen
+                            const imgDiv = document.createElement('div');
+                            imgDiv.className = 'msg bot';
+                            imgDiv.innerHTML = `<img src="${msg.image}" style="width:100%; border-radius:5px;">`;
+                            document.getElementById('messagesList').appendChild(imgDiv);
+                        }
+                    });
+                }
+
+            } catch (error) {
+                console.error(error);
+                addMessage("⚠️ Error: No pude conectar con el servidor. (Revisa si Ngrok está encendido)", 'bot');
+            }
+        }
+
+        function addMessage(text, sender) {
+            const list = document.getElementById('messagesList');
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.innerText = text;
+            list.appendChild(div);
+            list.scrollTop = list.scrollHeight; // Auto-scroll hacia abajo
+        }
+    </script>
+
+</body>
+</html>
